@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · SecureGate{% endblock %}
+{% block content %}
+<section class="card">
+  <p class="eyebrow">ACCOUNT</p>
+  <h1>Welcome, {{ username }}!</h1>
+  <p class="muted">You are logged in. Your protected dashboard is available only to authenticated users.</p>
+  <div class="status"><span class="dot"></span> Authenticated session active</div>
+  <form method="post" action="{{ url_for('logout') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="secondary" type="submit">Log out</button>
+  </form>
+</section>
+{% endblock %}
